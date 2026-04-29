@@ -1,97 +1,97 @@
 # ai-work-report
 
-`ai-work-report` is a local MVP tool for collecting AI tool activity and generating a Markdown work report for a given day.
+`ai-work-report` 是一个本地化的 MVP 工具，用于汇总 AI 协作过程中的使用记录、Git 变更与日志信息，并生成 Markdown 工作日报。
 
-## Directory layout
+## 项目结构
 
-- `raw/`: collected daily snapshots such as `raw/2026-04-29.md`
-- `reports/`: generated daily reports such as `reports/2026-04-29.md`
-- `prompts/`: prompt templates for future model-based report generation
-- `scripts/`: collection and report generation scripts
+- `raw/`：每日原始采集结果，例如 `raw/2026-04-29.md`
+- `reports/`：生成后的日报，例如 `reports/2026-04-29.md`
+- `prompts/`：后续接入模型时使用的提示词模板
+- `scripts/`：采集脚本与报告生成脚本
 
-## Installation
+## 安装说明
 
-No build step is required for the MVP.
+当前 MVP 不需要额外编译或安装。
 
-Prerequisites:
+运行环境：
 
 - macOS with `bash` or `zsh`
 - `git`
-- `hermes` CLI available in `PATH` if Hermes data should be collected
+- 如果需要采集 Hermes 数据，`PATH` 中需要可用的 `hermes` CLI
 
-Optional:
+可选操作：
 
 ```bash
 chmod +x scripts/collect.sh scripts/generate_report.sh
 ```
 
-## Generate the raw daily record
+## 生成原始日报数据
 
-Collect today's data:
+采集当天数据：
 
 ```bash
 bash scripts/collect.sh
 ```
 
-Collect a specific date:
+采集指定日期：
 
 ```bash
 bash scripts/collect.sh 2026-04-29
 ```
 
-Collect a specific date and scan only selected work directories:
+采集指定日期，并只扫描指定工作目录：
 
 ```bash
 bash scripts/collect.sh 2026-04-29 /path/to/repo-a /path/to/repo-b
 ```
 
-You can also configure scan roots with `HERMES_WORK_DIRS` using `:` as the separator:
+也可以通过 `HERMES_WORK_DIRS` 配置扫描目录，多个目录用 `:` 分隔：
 
 ```bash
 export HERMES_WORK_DIRS="/path/to/repo-a:/path/to/repo-b"
 bash scripts/collect.sh
 ```
 
-Behavior notes:
+脚本行为说明：
 
-- The script defaults to the current project root when no work directory is provided.
-- Failed commands do not stop the workflow; errors are written into the raw Markdown file.
-- The script does not modify Hermes configuration and does not delete any logs.
-- The script only scans the directories you pass in or configure.
-- The current collector focuses on Hermes CLI, and can be extended later for Codex, Dify, or other tools.
+- 如果没有传入工作目录，默认扫描当前项目根目录
+- 命令失败不会中断流程，错误信息会写入原始 Markdown 文件
+- 脚本不会修改 Hermes 配置，也不会删除任何日志
+- 脚本只会扫描你传入或显式配置的目录
+- 当前版本重点支持 Hermes CLI，后续可以扩展到 Codex、Dify 等其他工具
 
-## Generate the daily report
+## 生成日报
 
-Generate today's report from `raw/<date>.md`:
+根据当天的 `raw/<date>.md` 生成日报：
 
 ```bash
 bash scripts/generate_report.sh
 ```
 
-Generate a report for a specific date:
+生成指定日期的日报：
 
 ```bash
 bash scripts/generate_report.sh 2026-04-29
 ```
 
-Or pass a raw file path directly:
+也可以直接传入 raw 文件路径：
 
 ```bash
 bash scripts/generate_report.sh raw/2026-04-29.md
 ```
 
-Current MVP behavior:
+当前 MVP 的行为：
 
-- If no model integration is available, the script generates a Markdown template with placeholders.
-- The report keeps five fixed sections.
-- The full raw content is appended at the bottom for manual review or future automation.
+- 如果暂时没有接入模型，脚本会生成一个带占位内容的 Markdown 模板
+- 报告固定包含 5 个章节
+- 原始采集内容会附在报告底部，方便人工复盘或后续自动化处理
 
-## Extend the report template
+## 扩展报告模板
 
-Edit `prompts/report_prompt.md` to adjust:
+你可以修改 `prompts/report_prompt.md` 来调整：
 
-- report structure
-- summarization rules
-- tone and output style
+- 报告结构
+- 总结规则
+- 输出语气和风格
 
-If you later connect a model, `scripts/generate_report.sh` can be extended to send `raw/<date>.md` together with `prompts/report_prompt.md` and save the returned Markdown into `reports/<date>.md`.
+如果后续接入模型，可以扩展 `scripts/generate_report.sh`，把 `raw/<date>.md` 和 `prompts/report_prompt.md` 一起发送给模型，并将返回结果保存到 `reports/<date>.md`。

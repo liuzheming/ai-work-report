@@ -1,6 +1,6 @@
-# hermes-work-report
+# ai-work-report
 
-`hermes-work-report` is a local MVP tool for collecting Hermes CLI activity and generating a Markdown work report for a given day.
+`ai-work-report` is a local MVP tool for collecting AI tool activity and generating a Markdown work report for a given day.
 
 ## Directory layout
 
@@ -58,6 +58,7 @@ Behavior notes:
 - Failed commands do not stop the workflow; errors are written into the raw Markdown file.
 - The script does not modify Hermes configuration and does not delete any logs.
 - The script only scans the directories you pass in or configure.
+- The current collector focuses on Hermes CLI, and can be extended later for Codex, Dify, or other tools.
 
 ## Generate the daily report
 

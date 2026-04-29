@@ -1,0 +1,4 @@
+raw/*.md
+reports/*.md
+!raw/.gitkeep
+!reports/.gitkeep
